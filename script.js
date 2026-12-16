@@ -30,42 +30,50 @@ botaoZerar.addEventListener("click", function () {
   localStorage.removeItem("cliques");
 });
 
-// ---- Aula 6: lista de tarefas que salva no navegador ----
+// ---- Aula 9: tarefas no banco de dados na nuvem ----
+// Antes (Aula 6) a lista morava no localStorage deste navegador.
+// Agora ela mora num banco de dados no servidor: qualquer aparelho
+// que abrir o site ve a MESMA lista. O site conversa com o back-end
+// (functions/api/tarefas.js) usando fetch: pedir e esperar a resposta
+// e uma operacao assincrona, por isso async/await.
 
-// A lista de tarefas é um ARRAY (uma fila de itens). Cada tarefa é um
-// OBJETO com duas informações: o texto e se já foi feita.
-// Exemplo: [ { texto: "estudar Banestes", feita: false } ]
-//
-// O localStorage só guarda texto. JSON.stringify transforma a lista
-// em texto para guardar; JSON.parse transforma o texto de volta em lista.
-let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+let tarefas = [];
 
 const campoTarefa = document.getElementById("nova-tarefa");
 const botaoAdicionar = document.getElementById("adicionar");
 const listaTarefas = document.getElementById("lista-tarefas");
 const semTarefas = document.getElementById("sem-tarefas");
 
-function salvarTarefas() {
-  localStorage.setItem("tarefas", JSON.stringify(tarefas));
+// Busca a lista no servidor e redesenha a tela.
+async function carregarTarefas() {
+  try {
+    const r = await fetch("/api/tarefas");
+    tarefas = await r.json();
+  } catch (e) {
+    tarefas = [];
+    semTarefas.textContent = "Nao consegui falar com o servidor.";
+  }
+  desenharTarefas();
 }
 
-// Desenha a lista na tela a partir do array. Toda mudança
-// (adicionar, marcar, excluir) chama salvar + desenhar de novo.
 function desenharTarefas() {
-  listaTarefas.innerHTML = ""; // limpa os itens antigos da tela
+  listaTarefas.innerHTML = "";
   semTarefas.style.display = tarefas.length === 0 ? "block" : "none";
 
-  tarefas.forEach(function (tarefa, indice) {
+  tarefas.forEach(function (tarefa) {
     const item = document.createElement("li");
     if (tarefa.feita) item.className = "feita";
 
     const caixa = document.createElement("input");
     caixa.type = "checkbox";
     caixa.checked = tarefa.feita;
-    caixa.addEventListener("change", function () {
-      tarefa.feita = caixa.checked;
-      salvarTarefas();
-      desenharTarefas();
+    caixa.addEventListener("change", async function () {
+      await fetch("/api/tarefas", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: tarefa.id, feita: caixa.checked }),
+      });
+      carregarTarefas();
     });
 
     const texto = document.createElement("span");
@@ -76,10 +84,9 @@ function desenharTarefas() {
     excluir.type = "button";
     excluir.className = "excluir";
     excluir.textContent = "Excluir";
-    excluir.addEventListener("click", function () {
-      tarefas.splice(indice, 1); // tira 1 item da lista, na posição dele
-      salvarTarefas();
-      desenharTarefas();
+    excluir.addEventListener("click", async function () {
+      await fetch("/api/tarefas?id=" + tarefa.id, { method: "DELETE" });
+      carregarTarefas();
     });
 
     item.append(caixa, texto, excluir);
@@ -87,21 +94,22 @@ function desenharTarefas() {
   });
 }
 
-function adicionarTarefa() {
-  const texto = campoTarefa.value.trim(); // trim tira espaços das pontas
-  if (texto === "") return;               // campo vazio: não adiciona
-  tarefas.push({ texto: texto, feita: false });
+async function adicionarTarefa() {
+  const texto = campoTarefa.value.trim();
+  if (texto === "") return;
+  await fetch("/api/tarefas", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ texto: texto }),
+  });
   campoTarefa.value = "";
-  salvarTarefas();
-  desenharTarefas();
+  carregarTarefas();
 }
 
 botaoAdicionar.addEventListener("click", adicionarTarefa);
-
-// Enter dentro do campo também adiciona.
 campoTarefa.addEventListener("keydown", function (evento) {
   if (evento.key === "Enter") adicionarTarefa();
 });
 
-// Ao abrir a página, desenha o que já estava salvo.
-desenharTarefas();
+// Ao abrir a pagina, busca as tarefas no servidor.
+carregarTarefas();
