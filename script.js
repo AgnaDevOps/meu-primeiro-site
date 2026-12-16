@@ -1,4 +1,4 @@
-// Papelaria Âncora — logica da loja (Aula 12)
+// Judá Gráfica — logica da loja (Aula 12)
 // Ideia central: os PRODUTOS sao dados (uma lista de objetos).
 // A tela e desenhada a partir dos dados: mudar o catalogo =
 // editar esta lista. Nas proximas aulas ela vem do banco (Aula 9).
