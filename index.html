@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- A linha acima avisa o navegador: "isto é uma página HTML moderna" -->
+<html lang="pt-BR">
+<head>
+  <!-- O <head> guarda informações SOBRE a página (não aparecem na tela) -->
+  <meta charset="UTF-8">
+  <!-- Faz a página se ajustar à largura do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Este é o título que aparece na aba do navegador -->
+  <title>Meu primeiro site — Agnaildo</title>
+  <!-- Liga esta página ao arquivo de aparência (CSS) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- O <body> é tudo o que aparece na tela -->
+
+  <header>
+    <h1>⚓ Meu primeiro site</h1>
+    <p>Feito à mão, linha por linha, para entender como um site funciona.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Quem sou eu</h2>
+      <p>Meu nome é Agnaildo Lima. Estou aprendendo a criar sites
+         do básico ao avançado, entendendo cada arquivo.</p>
+    </section>
+
+    <section>
+      <h2>O que estou aprendendo</h2>
+      <ul>
+        <li><strong>HTML</strong> — a estrutura e o conteúdo</li>
+        <li><strong>CSS</strong> — as cores e a aparência</li>
+        <li><strong>JavaScript</strong> — os cliques e o comportamento</li>
+        <li><strong>Hospedagem</strong> — onde o site mora na internet</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Meu progresso</h2>
+      <ul>
+        <li>Aula 1 — os 3 arquivos de um site ✅</li>
+        <li>Aula 2 — publicar grátis no Cloudflare Pages ✅</li>
+        <li>Aula 3 — alterar o site e republicar ✅</li>
+        <li>Aula 4 — formulário e cálculo ✅</li>
+        <li>Aula 5 — salvar dados no navegador ✅</li>
+        <li>Aula 6 — lista de tarefas ✅</li>
+        <li>Aula 7 — Git e GitHub 🔄</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Teste o JavaScript</h2>
+      <p>Você clicou no botão <span id="contador">0</span> vez(es).</p>
+      <!-- O id="botao" é o "nome" deste botão, para o JavaScript achá-lo -->
+      <button id="botao">Clique aqui</button>
+      <button id="zerar" type="button">Zerar contador</button>
+      <p>Agora o número fica salvo neste navegador: recarregue a página e ele continua.</p>
+    </section>
+
+
+    <section>
+      <h2>Minhas tarefas</h2>
+      <p>Adicione tarefas; elas ficam salvas neste navegador.</p>
+      <div class="linha-tarefa">
+        <input id="nova-tarefa" type="text" placeholder="Ex.: estudar Banestes">
+        <button id="adicionar" type="button">Adicionar</button>
+      </div>
+      <!-- A lista começa vazia no HTML; o JavaScript desenha os itens -->
+      <ul id="lista-tarefas"></ul>
+      <p id="sem-tarefas">Nenhuma tarefa ainda.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Site de estudo publicado no Cloudflare Pages.</p>
+  </footer>
+
+  <!-- Liga esta página ao arquivo de comportamento (JavaScript).
+       Fica no fim para a página carregar antes do script rodar. -->
+  <script src="script.js"></script>
+</body>
+</html>

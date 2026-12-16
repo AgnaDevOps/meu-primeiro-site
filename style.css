@@ -1,0 +1,110 @@
+/* CSS = aparência. Cada bloco diz: "pegue este elemento e deixe assim". */
+
+/* body = a página inteira */
+body {
+  font-family: Arial, sans-serif; /* tipo de letra */
+  margin: 0;                      /* tira a margem padrão do navegador */
+  background: #eef3f8;            /* cor de fundo (azul bem clarinho) */
+  color: #1a2a3a;                 /* cor do texto */
+}
+
+/* header = o topo da página */
+header {
+  background: #0b2a4a;  /* azul-marinho, como o avatar do Paioleiro */
+  color: white;
+  text-align: center;
+  padding: 32px 16px;   /* espaço interno: 32 em cima/baixo, 16 nas laterais */
+}
+
+/* main = o conteúdo do meio. max-width impede o texto de esticar demais
+   em tela grande; margin auto centraliza. */
+main {
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* section = cada caixinha de conteúdo */
+section {
+  background: white;
+  border-radius: 12px;              /* cantos arredondados */
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08); /* sombra leve */
+}
+
+/* button = o botão */
+button {
+  background: #0b2a4a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer; /* mostra a mãozinha ao passar o mouse */
+}
+
+/* button:hover = como o botão fica com o mouse em cima */
+button:hover {
+  background: #14508c;
+}
+
+footer {
+  text-align: center;
+  color: #5a6b7a;
+  padding: 16px;
+  font-size: 14px;
+}
+
+/* botão secundário (zerar): fundo claro para não competir com o principal */
+#zerar {
+  background: #dbe6f0;
+  color: #0b2a4a;
+  margin-left: 8px;
+}
+
+/* Aula 6: lista de tarefas */
+.linha-tarefa {
+  display: flex;
+  gap: 8px;
+}
+
+.linha-tarefa input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #b8c6d4;
+  border-radius: 8px;
+}
+
+#lista-tarefas {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+#lista-tarefas li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #e3ebf3;
+}
+
+#lista-tarefas .texto {
+  flex: 1;
+}
+
+/* tarefa feita: texto riscado e apagado */
+#lista-tarefas .feita .texto {
+  text-decoration: line-through;
+  color: #5a6b7a;
+}
+
+#lista-tarefas .excluir {
+  background: #dbe6f0;
+  color: #0b2a4a;
+  padding: 8px 12px;
+  font-size: 14px;
+}
