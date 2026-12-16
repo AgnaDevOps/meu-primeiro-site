@@ -1,106 +1,112 @@
 <!DOCTYPE html>
-<!-- A linha acima avisa o navegador: "isto é uma página HTML moderna" -->
 <html lang="pt-BR">
 <head>
-  <!-- O <head> guarda informações SOBRE a página (não aparecem na tela) -->
   <meta charset="UTF-8">
-  <!-- Faz a página se ajustar à largura do celular -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Este é o título que aparece na aba do navegador -->
-  <title>Meu primeiro site — Agnaildo</title>
-  <!-- Liga esta página ao arquivo de aparência (CSS) -->
+  <title>Papelaria Âncora — papelaria, escritório e arte</title>
+  <meta name="description" content="Loja de papelaria: cadernos, canetas, material escolar, escritório e arte.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- O <body> é tudo o que aparece na tela -->
+  <!-- Aula 12: a pagina de estudos virou uma LOJA de papelaria.
+       Reaproveitamos tudo: mesmo endereco, mesmo GitHub, publicacao
+       automatica, banco e login guardados para as proximas aulas. -->
 
-  <header>
-    <h1>⚓ Meu primeiro site</h1>
-    <p class="subtitulo">O laboratório do Agnaildo: do HTML ao login, uma aula por vez.</p>
-    <button id="tema" type="button">🌙 Modo escuro</button>
+  <div class="faixa">Frete grátis em compras acima de R$ 99 · Retire na loja em 2h</div>
+
+  <header class="topo">
+    <a class="logo" href="#">⚓ Papelaria <strong>Âncora</strong></a>
+    <nav class="menu" id="menu">
+      <a href="#inicio">Início</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#ofertas">Ofertas</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="acoes-topo">
+      <button id="tema" type="button" title="Alternar tema">🌙</button>
+      <button id="abrir-carrinho" type="button">🛒 <span id="qtd-carrinho">0</span></button>
+      <button id="hamburguer" type="button" aria-label="Abrir menu">☰</button>
+    </div>
   </header>
 
   <main>
-    <section>
-      <h2>Quem sou eu</h2>
-      <p>Meu nome é Agnaildo Lima. Estou aprendendo a criar sites
-         do básico ao avançado, entendendo cada arquivo.</p>
-    </section>
-
-    <section>
-      <h2>O que estou aprendendo</h2>
-      <ul>
-        <li><strong>HTML</strong> — a estrutura e o conteúdo</li>
-        <li><strong>CSS</strong> — as cores e a aparência</li>
-        <li><strong>JavaScript</strong> — os cliques e o comportamento</li>
-        <li><strong>Hospedagem</strong> — onde o site mora na internet</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Meu progresso</h2>
-      <ul>
-        <li>Aula 1 — os 3 arquivos de um site ✅</li>
-        <li>Aula 2 — publicar grátis no Cloudflare Pages ✅</li>
-        <li>Aula 3 — alterar o site e republicar ✅</li>
-        <li>Aula 4 — formulário e cálculo ✅</li>
-        <li>Aula 5 — salvar dados no navegador ✅</li>
-        <li>Aula 6 — lista de tarefas ✅</li>
-        <li>Aula 7 — Git e GitHub ✅</li>
-        <li>Aula 8 — publicar automático a cada push ✅</li>
-        <li>Aula 9 — banco de dados na nuvem ✅</li>
-        <li>Aula 10 — login ✅</li>
-        <li>Aula 11 — personalizar a página ✅</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Teste o JavaScript</h2>
-      <p>Você clicou no botão <span id="contador">0</span> vez(es).</p>
-      <!-- O id="botao" é o "nome" deste botão, para o JavaScript achá-lo -->
-      <button id="botao">Clique aqui</button>
-      <button id="zerar" type="button">Zerar contador</button>
-      <p>Agora o número fica salvo neste navegador: recarregue a página e ele continua.</p>
-    </section>
-
-
-    <section>
-      <h2>Minha conta</h2>
-      <p id="conta-status">Verificando login...</p>
-      <div id="conta-form">
-        <div class="linha-tarefa">
-          <input id="email" type="email" placeholder="seu e-mail" autocomplete="email">
-        </div>
-        <div class="linha-tarefa" style="margin-top:8px">
-          <input id="senha" type="password" placeholder="senha (min. 8 caracteres)" autocomplete="current-password">
-        </div>
-        <div class="linha-tarefa" style="margin-top:8px">
-          <button id="entrar" type="button">Entrar</button>
-          <button id="cadastrar" type="button">Criar conta</button>
-        </div>
+    <section class="hero" id="inicio">
+      <div>
+        <h1>Tudo para estudar, trabalhar e criar</h1>
+        <p>Cadernos, canetas, material escolar, escritório e arte — com preço justo e atendimento de bairro.</p>
+        <a class="botao" href="#produtos">Ver produtos</a>
+        <a class="botao secundario" href="#ofertas">Ofertas da semana</a>
       </div>
-      <button id="sair" type="button" style="display:none">Sair</button>
+      <div class="hero-arte" aria-hidden="true">✏️📓🖊️🎨</div>
     </section>
 
-    <section>
-      <h2>Minhas tarefas</h2>
-      <p>Suas tarefas ficam no banco de dados na nuvem, ligadas a sua conta: iguais em qualquer aparelho, e so voce ve as suas.</p>
-      <div class="linha-tarefa">
-        <input id="nova-tarefa" type="text" placeholder="Ex.: estudar Banestes">
-        <button id="adicionar" type="button">Adicionar</button>
+    <section id="categorias">
+      <h2>Categorias</h2>
+      <div class="grade-categorias" id="grade-categorias"></div>
+    </section>
+
+    <section id="produtos">
+      <h2>Produtos</h2>
+      <div class="barra-busca">
+        <input id="busca" type="search" placeholder="Buscar produto... ex.: caderno">
+        <select id="ordenar">
+          <option value="relevancia">Ordenar: relevância</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="nome">Nome (A–Z)</option>
+        </select>
       </div>
-      <!-- A lista começa vazia no HTML; o JavaScript desenha os itens -->
-      <ul id="lista-tarefas"></ul>
-      <p id="sem-tarefas">Nenhuma tarefa ainda.</p>
+      <div class="filtros" id="filtros"></div>
+      <div class="grade-produtos" id="grade-produtos"></div>
+      <p id="sem-resultado" style="display:none">Nenhum produto encontrado. Tente outra busca.</p>
+    </section>
+
+    <section id="ofertas">
+      <h2>Ofertas da semana</h2>
+      <div class="grade-produtos" id="grade-ofertas"></div>
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre a loja</h2>
+      <p>A Papelaria Âncora nasceu para atender estudantes, professores, escritórios e quem ama papel. Trabalhamos com as marcas que você conhece e montamos listas escolares completas.</p>
+      <div class="vantagens">
+        <div>🚚<strong>Entrega rápida</strong><span>Mesmo dia na região</span></div>
+        <div>💳<strong>Parcele sem juros</strong><span>Em até 3x no cartão</span></div>
+        <div>🎒<strong>Lista escolar</strong><span>Envie a lista, montamos tudo</span></div>
+        <div>🔄<strong>Troca fácil</strong><span>Até 7 dias com a nota</span></div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <p>📍 Rua Exemplo, 123 — Centro · 🕘 Seg a sáb, 8h às 18h</p>
+      <p>📞 (00) 0000-0000 · ✉️ contato@papelariaancora.example</p>
+      <p class="nota">Dados de exemplo — vamos trocar pelos reais nas próximas edições.</p>
     </section>
   </main>
 
   <footer>
-    <p>Site de estudo publicado no Cloudflare Pages.</p>
+    <p>⚓ Papelaria Âncora · Site em construção — Aula 12 do laboratório do Agnaildo</p>
   </footer>
 
-  <!-- Liga esta página ao arquivo de comportamento (JavaScript).
-       Fica no fim para a página carregar antes do script rodar. -->
+  <!-- Carrinho: gaveta lateral -->
+  <div class="fundo-carrinho" id="fundo-carrinho"></div>
+  <aside class="carrinho" id="carrinho" aria-label="Carrinho de compras">
+    <div class="carrinho-topo">
+      <h2>Seu carrinho</h2>
+      <button id="fechar-carrinho" type="button">✕</button>
+    </div>
+    <div id="itens-carrinho"></div>
+    <p id="carrinho-vazio">Carrinho vazio. Adicione produtos da vitrine.</p>
+    <div class="carrinho-rodape">
+      <p>Total: <strong id="total-carrinho">R$ 0,00</strong></p>
+      <button id="finalizar" type="button">Finalizar pedido</button>
+      <p id="pedido-ok" class="nota"></p>
+    </div>
+  </aside>
+
   <script src="script.js"></script>
 </body>
 </html>
