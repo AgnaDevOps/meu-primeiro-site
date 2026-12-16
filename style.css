@@ -1,110 +1,158 @@
-/* CSS = aparência. Cada bloco diz: "pegue este elemento e deixe assim". */
+/* CSS = aparência. Cada bloco diz: "pegue este elemento e deixe assim".
+   Aula 11: o visual virou um "sistema de design" com variaveis.
+   As cores moram num lugar so (:root) e o resto do CSS usa var(--nome).
+   Trocar o tema = trocar os valores das variaveis. */
 
-/* body = a página inteira */
-body {
-  font-family: Arial, sans-serif; /* tipo de letra */
-  margin: 0;                      /* tira a margem padrão do navegador */
-  background: #eef3f8;            /* cor de fundo (azul bem clarinho) */
-  color: #1a2a3a;                 /* cor do texto */
+/* Tema claro (padrao) */
+:root {
+  --fundo: #eef3f8;
+  --cartao: #ffffff;
+  --texto: #1a2a3a;
+  --texto-suave: #5a6b7a;
+  --marinho: #0b2a4a;
+  --marinho-claro: #14508c;
+  --destaque: #c9a227;      /* dourado, como a barreta do uniforme */
+  --borda: #d7e2ec;
+  --botao-claro: #dbe6f0;
+  --sombra: 0 2px 8px rgba(11, 42, 74, 0.10);
 }
 
-/* header = o topo da página */
+/* Tema escuro: mesmas variaveis, outros valores.
+   O JavaScript coloca data-tema="escuro" no <html> e o CSS obedece. */
+:root[data-tema="escuro"] {
+  --fundo: #0a1622;
+  --cartao: #122636;
+  --texto: #e6eef6;
+  --texto-suave: #9db4c6;
+  --marinho: #071a2e;
+  --marinho-claro: #1d6bb8;
+  --destaque: #e3bc3a;
+  --borda: #24405a;
+  --botao-claro: #1d3a54;
+  --sombra: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.55;
+  transition: background 0.25s, color 0.25s; /* troca de tema suave */
+}
+
 header {
-  background: #0b2a4a;  /* azul-marinho, como o avatar do Paioleiro */
+  background: linear-gradient(160deg, var(--marinho), var(--marinho-claro));
   color: white;
   text-align: center;
-  padding: 32px 16px;   /* espaço interno: 32 em cima/baixo, 16 nas laterais */
+  padding: 40px 16px 32px;
+  border-bottom: 4px solid var(--destaque);
 }
+header h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: 0.5px; }
+.subtitulo { margin: 0 0 18px; opacity: 0.88; }
 
-/* main = o conteúdo do meio. max-width impede o texto de esticar demais
-   em tela grande; margin auto centraliza. */
+#tema {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 8px 16px;
+  font-size: 14px;
+}
+#tema:hover { background: rgba(255, 255, 255, 0.28); }
+
 main {
-  max-width: 640px;
+  max-width: 680px;
   margin: 24px auto;
   padding: 0 16px;
 }
 
-/* section = cada caixinha de conteúdo */
 section {
-  background: white;
-  border-radius: 12px;              /* cantos arredondados */
-  padding: 20px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 20px 22px;
   margin-bottom: 16px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08); /* sombra leve */
+  box-shadow: var(--sombra);
+}
+section h2 {
+  margin-top: 0;
+  font-size: 20px;
+  border-left: 4px solid var(--destaque);
+  padding-left: 10px;
 }
 
-/* button = o botão */
 button {
-  background: #0b2a4a;
+  background: var(--marinho-claro);
   color: white;
   border: none;
   border-radius: 8px;
-  padding: 12px 24px;
+  padding: 12px 22px;
   font-size: 16px;
-  cursor: pointer; /* mostra a mãozinha ao passar o mouse */
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
 }
-
-/* button:hover = como o botão fica com o mouse em cima */
-button:hover {
-  background: #14508c;
-}
+button:hover { background: var(--marinho); }
+button:active { transform: scale(0.97); } /* sensacao de apertar */
 
 footer {
   text-align: center;
-  color: #5a6b7a;
+  color: var(--texto-suave);
   padding: 16px;
   font-size: 14px;
 }
 
-/* botão secundário (zerar): fundo claro para não competir com o principal */
-#zerar {
-  background: #dbe6f0;
-  color: #0b2a4a;
+#zerar, #sair {
+  background: var(--botao-claro);
+  color: var(--texto);
   margin-left: 8px;
 }
+#sair { margin-left: 0; }
 
-/* Aula 6: lista de tarefas */
-.linha-tarefa {
-  display: flex;
-  gap: 8px;
-}
-
+/* Lista de tarefas e formularios */
+.linha-tarefa { display: flex; gap: 8px; flex-wrap: wrap; }
 .linha-tarefa input {
   flex: 1;
   min-width: 0;
   padding: 12px;
   font-size: 16px;
-  border: 1px solid #b8c6d4;
+  border: 1px solid var(--borda);
   border-radius: 8px;
+  background: var(--cartao);
+  color: var(--texto);
+}
+.linha-tarefa input:focus {
+  outline: 2px solid var(--marinho-claro);
+  outline-offset: 1px;
 }
 
-#lista-tarefas {
-  list-style: none;
-  padding: 0;
-  margin: 16px 0 0;
-}
-
+#lista-tarefas { list-style: none; padding: 0; margin: 16px 0 0; }
 #lista-tarefas li {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 10px 0;
-  border-top: 1px solid #e3ebf3;
+  border-top: 1px solid var(--borda);
 }
-
-#lista-tarefas .texto {
-  flex: 1;
-}
-
-/* tarefa feita: texto riscado e apagado */
+#lista-tarefas .texto { flex: 1; }
 #lista-tarefas .feita .texto {
   text-decoration: line-through;
-  color: #5a6b7a;
+  color: var(--texto-suave);
 }
-
 #lista-tarefas .excluir {
-  background: #dbe6f0;
-  color: #0b2a4a;
+  background: var(--botao-claro);
+  color: var(--texto);
   padding: 8px 12px;
   font-size: 14px;
+}
+#lista-tarefas input[type="checkbox"] {
+  width: 20px; height: 20px; accent-color: var(--marinho-claro);
+}
+
+/* Responsivo: em tela estreita (celular), botoes ocupam a largura
+   e o titulo diminui. @media = "se a tela for assim, use isto". */
+@media (max-width: 480px) {
+  header h1 { font-size: 26px; }
+  section { padding: 16px; }
+  .linha-tarefa button { flex: 1; }
 }

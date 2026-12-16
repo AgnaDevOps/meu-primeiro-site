@@ -1,3 +1,19 @@
+// ---- Aula 11: modo escuro ----
+// A escolha fica no localStorage (Aula 5): ao voltar, o site lembra.
+// O CSS usa variaveis (--fundo, --cartao...); trocar o tema e so
+// trocar os valores das variaveis, sem mexer em cada regra.
+const botaoTema = document.getElementById("tema");
+function aplicarTema(tema) {
+  document.documentElement.dataset.tema = tema;
+  botaoTema.textContent = tema === "escuro" ? "☀️ Modo claro" : "🌙 Modo escuro";
+}
+aplicarTema(localStorage.getItem("tema") || "claro");
+botaoTema.addEventListener("click", function () {
+  const novo = document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro";
+  localStorage.setItem("tema", novo);
+  aplicarTema(novo);
+});
+
 // JavaScript = comportamento. Este arquivo faz o contador funcionar
 // e salva o número no navegador (Aula 5).
 
