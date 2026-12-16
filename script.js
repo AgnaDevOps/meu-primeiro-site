@@ -58,6 +58,7 @@ async function carregarTarefas() {
 
 function desenharTarefas() {
   listaTarefas.innerHTML = "";
+  semTarefas.textContent = "Nenhuma tarefa ainda.";
   semTarefas.style.display = tarefas.length === 0 ? "block" : "none";
 
   tarefas.forEach(function (tarefa) {
