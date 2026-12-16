@@ -48,6 +48,7 @@
         <li>Aula 7 — Git e GitHub ✅</li>
         <li>Aula 8 — publicar automático a cada push ✅</li>
         <li>Aula 9 — banco de dados na nuvem ✅</li>
+        <li>Aula 10 — login 🔄</li>
       </ul>
     </section>
 
@@ -62,8 +63,26 @@
 
 
     <section>
+      <h2>Minha conta</h2>
+      <p id="conta-status">Verificando login...</p>
+      <div id="conta-form">
+        <div class="linha-tarefa">
+          <input id="email" type="email" placeholder="seu e-mail" autocomplete="email">
+        </div>
+        <div class="linha-tarefa" style="margin-top:8px">
+          <input id="senha" type="password" placeholder="senha (min. 8 caracteres)" autocomplete="current-password">
+        </div>
+        <div class="linha-tarefa" style="margin-top:8px">
+          <button id="entrar" type="button">Entrar</button>
+          <button id="cadastrar" type="button">Criar conta</button>
+        </div>
+      </div>
+      <button id="sair" type="button" style="display:none">Sair</button>
+    </section>
+
+    <section>
       <h2>Minhas tarefas</h2>
-      <p>Adicione tarefas; elas ficam salvas no banco de dados na nuvem, iguais em qualquer aparelho.</p>
+      <p>Suas tarefas ficam no banco de dados na nuvem, ligadas a sua conta: iguais em qualquer aparelho, e so voce ve as suas.</p>
       <div class="linha-tarefa">
         <input id="nova-tarefa" type="text" placeholder="Ex.: estudar Banestes">
         <button id="adicionar" type="button">Adicionar</button>

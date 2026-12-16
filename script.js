@@ -48,7 +48,7 @@ const semTarefas = document.getElementById("sem-tarefas");
 async function carregarTarefas() {
   try {
     const r = await fetch("/api/tarefas");
-    tarefas = await r.json();
+    tarefas = r.ok ? await r.json() : [];
   } catch (e) {
     tarefas = [];
     semTarefas.textContent = "Nao consegui falar com o servidor.";
@@ -111,5 +111,60 @@ campoTarefa.addEventListener("keydown", function (evento) {
   if (evento.key === "Enter") adicionarTarefa();
 });
 
-// Ao abrir a pagina, busca as tarefas no servidor.
-carregarTarefas();
+// ---- Aula 10: login ----
+// O site pergunta ao servidor "quem esta logado?" (o cookie de sessao
+// vai junto automaticamente). Sem login, a API de tarefas responde
+// 401 e a lista fica escondida atras do formulario.
+const contaStatus = document.getElementById("conta-status");
+const contaForm = document.getElementById("conta-form");
+const botaoSair = document.getElementById("sair");
+
+async function verificarLogin() {
+  const r = await fetch("/api/auth");
+  if (r.ok) {
+    const { email } = await r.json();
+    contaStatus.textContent = "Logado como " + email;
+    contaForm.style.display = "none";
+    botaoSair.style.display = "inline-block";
+    carregarTarefas();
+  } else {
+    contaStatus.textContent = "Faca login para ver suas tarefas.";
+    contaForm.style.display = "block";
+    botaoSair.style.display = "none";
+    tarefas = [];
+    desenharTarefas();
+    semTarefas.textContent = "Entre na sua conta para ver a lista.";
+    semTarefas.style.display = "block";
+  }
+}
+
+async function acaoConta(acao) {
+  const email = document.getElementById("email").value;
+  const senha = document.getElementById("senha").value;
+  const r = await fetch("/api/auth", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ acao: acao, email: email, senha: senha }),
+  });
+  if (r.ok) {
+    document.getElementById("senha").value = "";
+    verificarLogin();
+  } else {
+    const { erro } = await r.json();
+    contaStatus.textContent = erro;
+  }
+}
+
+document.getElementById("entrar").addEventListener("click", function () { acaoConta("entrar"); });
+document.getElementById("cadastrar").addEventListener("click", function () { acaoConta("cadastrar"); });
+botaoSair.addEventListener("click", async function () {
+  await fetch("/api/auth", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ acao: "sair" }),
+  });
+  verificarLogin();
+});
+
+// Ao abrir a pagina, verifica o login (e carrega as tarefas se logado).
+verificarLogin();
